@@ -87,6 +87,9 @@ h1{margin:3px 0 0;font-size:27px;line-height:1.02;letter-spacing:-.025em;font-we
 .powerrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .powerrow button{border-radius:var(--r-sm);padding:16px;font-size:16px;border:1px solid var(--line);background:var(--console);color:var(--ink)}
 .powerrow button:first-child{background:var(--ink);color:#111;font-weight:700;border:0}
+.reset{width:100%;margin-top:10px;background:transparent;border:1px dashed #6b4d14;color:var(--signal);border-radius:var(--r-sm);padding:14px;font-size:15px}
+.reset:active{background:#1a1405}
+.reset:disabled{opacity:.5}
 .visrow{display:flex;justify-content:space-between;align-items:center;margin-top:12px;background:var(--console);border:1px solid var(--line);border-radius:var(--r-md);padding:12px 14px}
 .visrow b{display:block;font-size:15px}.visrow small{color:var(--muted);font-size:12px}
 .switch{width:62px;height:36px;border-radius:999px;border:0;background:#3a3f45;position:relative;flex-shrink:0}

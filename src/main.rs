@@ -210,6 +210,40 @@ async fn api_set(State(st): State<Arc<AppState>>, Json(req): Json<SetReq>) -> im
     }
 }
 
+// Valores de fábrica medidos en la KYY (HDMI-A-1): brillo 100, contraste 50,
+// volumen 100, nitidez 2/4, RGB 38/43/43, preset User1 (11), negros 80.
+async fn api_reset(State(st): State<Arc<AppState>>) -> impl IntoResponse {
+    let disp = st.display.clone();
+    let r = tokio::task::spawn_blocking(move || {
+        let pairs = [
+            ("10", "100"),
+            ("12", "50"),
+            ("62", "100"),
+            ("87", "2"),
+            ("16", "38"),
+            ("18", "43"),
+            ("1A", "43"),
+            ("14", "11"),
+            ("6C", "80"),
+            ("6E", "80"),
+            ("70", "80"),
+        ];
+        let mut errors: Vec<String> = Vec::new();
+        for (code, val) in pairs {
+            if let Err(e) = run_cmd("ddcutil", &["--display", &disp, "setvcp", code, val]) {
+                errors.push(format!("{code}: {e}"));
+            }
+        }
+        errors
+    })
+    .await;
+    match r {
+        Ok(errs) if errs.is_empty() => Json(serde_json::json!({"ok":true})),
+        Ok(errs) => Json(serde_json::json!({"ok":false,"error":errs.join("; ")})),
+        Err(e) => Json(serde_json::json!({"ok":false,"error":e.to_string()})),
+    }
+}
+
 async fn api_power(State(st): State<Arc<AppState>>, Json(req): Json<PowerReq>) -> impl IntoResponse {
     let disp = st.display.clone();
     let val = if req.on { "01" } else { "04" };
@@ -386,6 +420,7 @@ async fn main() {
         .route("/api/info", get(api_info))
         .route("/api/status", get(api_status))
         .route("/api/set", post(api_set))
+        .route("/api/reset", post(api_reset))
         .route("/api/power", post(api_power))
         .route("/api/output", post(api_output))
         .route("/api/modes", get(api_modes))

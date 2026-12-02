@@ -46,6 +46,16 @@ $('refresh').onclick=()=>{leer();loadModes();};
 $('apply').onclick=async()=>{say('Guardando');await api('10',+$('bri').value);await api('12',+$('con').value);await api('62',+$('vol').value);say('Guardado');leer(true);};
 $('on').onclick=async()=>{await fetch('/api/power',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({on:true})});say('Panel encendido');};
 $('off').onclick=async()=>{await fetch('/api/power',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({on:false})});say('Panel apagado');};
+$('resetAll').onclick=async()=>{
+  const b=$('resetAll');b.disabled=true;const old=b.textContent;b.textContent='Restableciendo… (tarda ~15s)';say('Restableciendo valores de fábrica');
+  try{
+    const r=await fetch('/api/reset',{method:'POST'});
+    const j=await r.json();
+    if(j.ok){say('Fábrica restaurada');$('bri').value=100;$('con').value=50;$('vol').value=100;updPreview();$('shpV').textContent='2';document.querySelectorAll('#shpSeg button').forEach(x=>x.classList.toggle('sel',x.dataset.v==='2'));}
+    else say('Falló: '+(j.error||'error'));
+  }catch(e){say('Sin conexión');}
+  b.disabled=false;b.textContent=old;leer(true);loadModes();
+};
 $('visToggle').onclick=async()=>{const next=!visState;say(next?'Mostrando':'Ocultando');await fetch('/api/output',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({enabled:next})});setVis(next);say(next?'Pantalla visible':'Pantalla oculta');};
 $('ena').onclick=async()=>{await fetch('/api/output',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({enabled:true})});say('Visible en KDE');setVis(true);};
 $('dis').onclick=async()=>{await fetch('/api/output',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({enabled:false})});say('Oculta en KDE');setVis(false);};
