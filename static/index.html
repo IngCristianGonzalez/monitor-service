@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#050607">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Secundaria · Consola</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="console">
+  <header class="head">
+    <div>
+      <p class="kicker">HDMI-A-1 · KYY 1920×1080</p>
+      <h1>Consola de la secundaria</h1>
+    </div>
+    <div class="tally" id="tally"><i></i><span id="visState">Visible</span></div>
+  </header>
+
+  <section class="well" id="well" aria-label="Nivel de luz del panel">
+    <div class="grid"></div>
+    <div class="glow" id="glow"></div>
+    <div class="readout"><span id="bigVal">100</span><small>brillo</small></div>
+    <div class="meters">
+      <div><i id="mBri"></i><em>B</em></div>
+      <div><i id="mCon"></i><em>C</em></div>
+      <div><i id="mVol"></i><em>V</em></div>
+    </div>
+    <p class="wellsub" id="status">Toca Leer para leer el monitor</p>
+  </section>
+
+  <section class="keys four" aria-label="Modos">
+    <button data-m="noche"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.5A8 8 0 1 1 10.5 4a6.5 6.5 0 0 0 9.5 9.5z"/></svg>Noche</button>
+    <button data-m="dia"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v1.8M12 19.2V21M3 12h1.8M19.2 12H21M5.6 5.6l1.3 1.3M17.1 17.1l1.3 1.3M5.6 18.4l1.3-1.3M17.1 6.9l1.3-1.3"/></svg>Día</button>
+    <button data-m="cine"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 5v14M16 5v14M3 10h5M3 14h5M16 10h5M16 14h5"/></svg>Cine</button>
+    <button data-m="oled"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg>OLED</button>
+  </section>
+
+  <section class="oled">
+    <div>
+      <b>Simular OLED</b>
+      <small>Negros profundos y color vivo. Guarda tu ajuste y lo restaura al salir.</small>
+    </div>
+    <button id="oledToggle" class="pillbtn">Activar</button>
+  </section>
+
+  <section class="sim">
+    <p class="blocktitle">Vista simulada <span id="simLabel">LCD</span></p>
+    <div class="simframe" id="simframe">
+      <div class="simimg"></div>
+      <div class="simbars"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="mini"><button id="simLCD" class="sel">LCD actual</button><button id="simOLED">OLED simulado</button></div>
+  </section>
+
+  <section class="strip">
+    <div class="striprow"><label for="bri">Brillo</label><output id="briV">100</output></div>
+    <div class="fader"><button id="briM" aria-label="Bajar brillo">−</button><input type="range" id="bri" min="5" max="100" value="100"><button id="briP" aria-label="Subir brillo">+</button></div>
+    <div class="ticks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </section>
+
+  <section class="strip">
+    <div class="striprow"><label for="con">Contraste</label><output id="conV">50</output></div>
+    <div class="fader"><button id="conM" aria-label="Bajar contraste">−</button><input type="range" id="con" min="0" max="100" value="50"><button id="conP" aria-label="Subir contraste">+</button></div>
+    <div class="ticks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </section>
+
+  <section class="strip">
+    <div class="striprow"><label for="vol">Volumen</label><output id="volV">100</output></div>
+    <div class="fader"><button id="volM" aria-label="Bajar volumen">−</button><input type="range" id="vol" min="0" max="100" value="100"><button id="volP" aria-label="Subir volumen">+</button></div>
+    <div class="mini"><button id="mute">Silenciar</button><button id="vol50">Poner 50</button></div>
+  </section>
+
+  <section class="block">
+    <p class="blocktitle">Nitidez <span id="shpV">2</span></p>
+    <div class="seg" id="shpSeg"><button data-v="0">Baja</button><button data-v="2" class="sel">Media</button><button data-v="4">Alta</button></div>
+  </section>
+
+  <p class="backend" id="backendNote" hidden></p>
+
+  <div id="kdeOnly">
+  <section class="block">
+    <p class="blocktitle">Resolución <span id="modeV">1080p</span></p>
+    <select id="modeSel"><option>Cargando…</option></select>
+    <button id="modeApply" class="primary">Activar esta resolución</button>
+    <div class="mini three"><button data-res="1">1080p</button><button data-res="10">720p</button><button data-res="13">1024</button></div>
+  </section>
+
+  <section class="block">
+    <p class="blocktitle">Colocación</p>
+    <div class="mini four"><button id="layLeft">Izquierda</button><button id="layRight">Derecha</button><button id="layClone">Duplicar</button><button id="layNoClone">Extender</button></div>
+  </section>
+
+  <section class="block">
+    <p class="blocktitle">Giro</p>
+    <div class="seg four" id="rotSeg"><button data-v="none" class="sel">Normal</button><button data-v="left">90 izq</button><button data-v="right">90 der</button><button data-v="inverted">180</button></div>
+  </section>
+
+  <section class="block">
+    <p class="blocktitle">Tamaño</p>
+    <div class="seg" id="scaleSeg"><button data-v="1" class="sel">100%</button><button data-v="1.25">125%</button><button data-v="1.5">150%</button></div>
+  </section>
+  </div>
+
+  <section class="block power">
+    <p class="blocktitle">Panel</p>
+    <div class="powerrow"><button id="on">Encender</button><button id="off">Apagar</button></div>
+    <div class="visrow">
+      <div><b id="visTitle">Pantalla visible</b><small id="visSub">HDMI-A-1 activa en KDE</small></div>
+      <button id="visToggle" class="switch on" aria-label="Ocultar o mostrar"><i></i></button>
+    </div>
+  </section>
+
+  <footer class="bar">
+    <button id="refresh"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 6.3"/><path d="M20 5v6h-6"/></svg>Leer</button>
+    <button id="apply" class="go"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7 10 16l-5-5"/></svg>Guardar</button>
+    <button id="ena">Ver</button>
+    <button id="dis">Ocultar</button>
+  </footer>
+  <div class="toast" id="msg" role="status"></div>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>
